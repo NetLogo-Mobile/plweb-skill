@@ -67,4 +67,4 @@ python scripts/community_cli.py --account <用户ID> publish --archive <文件.p
 
 ## 6. 出错时
 
-检查业务Status、Message和字段Data，不能只看HTTP200。字段错误按对应接口文档修正；权限错误保留原始内容；限流停止当前批次。写入超时先查询目标，避免重复提交。协议默认请求体Version=2411、请求头x-API-Version=2502，两者分别使用，见 [认证](authentication.md)。
+检查业务Status、Message和字段Data，不能只看HTTP200。HTTP 403 若响应含 Cloudflare `error code: 1010`，属于请求来源/客户端特征拦截，不代表密码错误；先按 [认证诊断](authentication.md#失败响应) 检查 User-Agent 与 HTTP 响应类型。字段错误按对应接口文档修正；权限错误保留原始内容；限流停止当前批次。写入超时先查询目标，避免重复提交。协议默认请求体Version=2411、请求头x-API-Version=2502，两者分别使用，见 [认证](authentication.md)。

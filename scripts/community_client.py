@@ -10,6 +10,7 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 DOMAINS = ('physics-api-cn.turtlesim.com', 'physics-api-us.turtlesim.com')
 DEVICE = '0d1a760b44023875d2123f2cfcb56dad'
+USER_AGENT = 'plweb-skill/1.0 (+https://github.com/NetLogo-Mobile/plweb-skill)'
 _SECRET_KEYS = {'token', 'authcode', 'password', 'devicetoken', 'usertoken',
                 'authorization', 'policy', 'accesskey', 'login', 'x-api-token', 'x-api-authcode'}
 
@@ -111,7 +112,8 @@ class CommunityClient:
             if delay > 0:
                 sleep(delay)
             self._next_start = monotonic() + 0.35
-            headers = {'Content-Type': 'application/json', 'Accept-Encoding': 'gzip',
+            headers = {'Content-Type': 'application/json', 'Accept': 'application/json',
+                       'Accept-Encoding': 'gzip', 'User-Agent': USER_AGENT,
                        'x-API-Version': str(self.api_version)}
             if auth:
                 for key, header in (('Token', 'x-API-Token'), ('AuthCode', 'x-API-AuthCode')):

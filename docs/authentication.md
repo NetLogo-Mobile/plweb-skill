@@ -76,6 +76,10 @@ Content-Type: application/json
 
 ### 失败响应
 
+先区分 HTTP 层错误和 API JSON 业务错误。若 HTTP 403 响应是 HTML/纯文本并包含 `error code: 1010`，这是 Cloudflare 拦截请求来源/客户端特征，**不是**下表中的账号密码错误；不要据此重置密码、锁定账号或循环重试。若需要确认账号密码，先让匿名认证与同一客户端的明确 `User-Agent` 请求成功，再进行一次受控的邮箱认证，并检查 API JSON 的 `Status` 和 `Message`。
+
+调用端应发送明确的 `User-Agent`（项目/客户端名和版本），不要使用 Python `urllib` 默认的 `Python-urllib/x`。`curl`/浏览器 UA 成功而 Python 默认 UA 收到 1010 时，应修正客户端请求头；不要换 IP 或试图规避 Cloudflare 规则。
+
 | Status | Message | 说明 |
 |--------|---------|------|
 | 403 | `Login.Password.Invalid` | 邮箱或密码错误 |

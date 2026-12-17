@@ -52,7 +52,15 @@
 
 - 完全空的场景（0 元件）提交会 `403`。讨论帖也要至少一个元件，用"电池+开关+灯"这类最小场景即可。
 
-## 9. 复测约定
+## 10. Cloudflare 1010 与 Python 默认 User-Agent（2026-12-17）
+
+- 匿名 `POST /Users/Authenticate` 的对照测试：Python `urllib` 默认 `Python-urllib/3.12` 收到 HTTP 403，纯文本响应含 `error code: 1010`；同一请求使用 `curl`、Node `fetch` 或明确客户端 User-Agent 则返回 API JSON `Status=200`。
+- 这类 403 在 API JSON 业务层之前发生，是 Cloudflare 对请求客户端特征/来源的拦截，不能当作 `Login.Password.Invalid`、账号锁定或密码变更的证据。
+- Python API 客户端应设置明确、稳定的项目 User-Agent，并保留 Accept/Content-Type；不要伪装成浏览器、轮换出口 IP 或循环重试以规避防护。
+- 诊断顺序：先做匿名认证并检查 HTTP 状态、响应类型与 1010 标记；匿名请求通过后，再以用户授权的凭据做一次受控 Authenticate，并只报告 API JSON 的 Status/Message，不输出密码、Token 或 AuthCode。
+- 2026-12-17 对照时，两个 CyberLife 仓库的历史日志自 12 月 13 日出现 HTTP 403；各自曾在 12 月 7 日成功认证。当前 `projects-ai-summary` 在 12 月 13 日和 16 日的采集成功，另有认证超时及 Cloudflare D1 部署失败记录，现有证据不足以认为它导致 CyberLife 登录异常。
+
+## 11. 复测约定
 
 - 每条实测写清日期；超过两周的结论在使用前复核一次。
 - 客户端挂起/超时，先怀疑 `Take` 过大和临时限流，再怀疑网络。
