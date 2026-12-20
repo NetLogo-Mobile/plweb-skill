@@ -60,7 +60,16 @@
 - 诊断顺序：先做匿名认证并检查 HTTP 状态、响应类型与 1010 标记；匿名请求通过后，再以用户授权的凭据做一次受控 Authenticate，并只报告 API JSON 的 Status/Message，不输出密码、Token 或 AuthCode。
 - 2026-12-17 对照时，两个 CyberLife 仓库的历史日志自 12 月 13 日出现 HTTP 403；各自曾在 12 月 7 日成功认证。当前 `projects-ai-summary` 在 12 月 13 日和 16 日的采集成功，另有认证超时及 Cloudflare D1 部署失败记录，现有证据不足以认为它导致 CyberLife 登录异常。
 
-## 11. 复测约定
+## 11. 徽章授予与通知（2026-12-20）
+
+- 中国区 `POST /Badge/Grant` 实测可由管理员为已存在且 `Available=true` 的定义授予徽章；请求体为 `{"UserID":"<用户ID>","BadgeIdentifier":"<定义Identifier>"}`，成功返回 `Badge.Granted` 和 `UserBadge`。
+- 同一 `(UserID, BadgeIdentifier)` 重复授予是幂等的：仍返回 200，但保留首次的 `ID`、`Timestamp`、`GrantorID` 和 `GrantorName`，不会生成第二条管理通知。
+- 首次授予会生成 `CategoryID=5` 的管理记录，模板标识为 `Badge-Granted-Record`。通知的 `Users/UserNames` 是被授予用户；`Fields.Badge` 是目标用户语言下的徽章显示名，不保证等于 `BadgeIdentifier`，不能把机器标识当显示名使用。
+- 普通管理员授予时，`Fields.Editor` 和 `Fields.EditorID` 保存授予者昵称与 ID，可生成功用户链接；`system` 授予时 `Fields.Editor="system"`，不设置 `Fields.EditorID`，页面应按纯文本显示。
+- 通知正文使用 `{Users}`、`{$Editor}` 和 `{$Badge}` 占位符；通知模板的标题和正文都带全部支持语言。验证通知前先读取 `Messages/GetMessages` 的模板，按 `TemplateID` 和 `Fields` 核对，不要只根据 `CategoryID=5` 判断。
+- 实测中国区对 Python `urllib` 默认 User-Agent 可能返回 Cloudflare `error code: 1010`；设置明确稳定的项目 User-Agent 后应重试一次，不把 1010 当账号密码错误，也不循环重试或换账号规避。
+
+## 12. 复测约定
 
 - 每条实测写清日期；超过两周的结论在使用前复核一次。
 - 客户端挂起/超时，先怀疑 `Take` 过大和临时限流，再怀疑网络。

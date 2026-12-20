@@ -56,6 +56,7 @@ actions.set_knowledge_base(summary_id, True)
 | 导航板块 | `api.request('/Contents/GetLibrary', {'Identifier':'Homepage','Language':'Chinese'})` |
 | 公共首页 | `api.get_start_page()` |
 | 管理员模板通知 | `/Messages/SendMessages`的字段和副作用见[messages.md](messages.md) |
+| 管理员授予徽章 | `api.request('/Badge/Grant', {'UserID':user_id,'BadgeIdentifier':badge_identifier})`；完整字段见[徽章接口](badges.md) |
 
 ### 批量与大模型
 

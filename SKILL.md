@@ -48,6 +48,7 @@ description: 通过物理实验室 AR / Physics Lab 社区 API 查询作品、�
 | 接口行为和文档对不上 | 按较晚的实测判断 | [实测补充](docs/field-notes.md) |
 | 富文本、字体样式、用户及作品引用 | 在文本字段直接使用标签 | [颜色、字号、组合排版与摘要ID引用](docs/rich-text.md) |
 | 评论、回复、警告、通知 | `CommunityReads`、通用请求 | [评论](docs/comments.md)、[通知](docs/messages.md) |
+| 徽章定义、授予、撤销、装备和授予通知 | 通用请求 | [徽章接口](docs/badges.md)、[实测补充](docs/field-notes.md#11-徽章授予与通知2026-12-20) |
 | 合作者、精选、知识库、隐藏/删除、封禁 | `CommunityActions` | [操作权限与结果](docs/permissions.md)、[字段速查](docs/interface-notes.md)、[完整业务参数](docs/practical-api.md) |
 | 解析返回值或选择枚举/标签 | 按响应结构取字段 | [响应结构](docs/responses.md)、[可填值与实时标签](docs/practical-values.md)、[枚举](docs/enums.md) |
 | 长期记忆 | `memory_store.py` / `community_cli.py memory` | [本地SQLite笔记与有界检索](docs/memory.md) |

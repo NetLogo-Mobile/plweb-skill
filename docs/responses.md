@@ -310,7 +310,7 @@ Newtonsoft JSON 的 `TypeNameHandling.Auto` 会令某些多态对象或数组带
 
 `Messages` 是消息条目列表；`Templates` 只在 `Skip == 0` 且 `NoTemplates` 为 false 时加载，否则可能是 `null`。消息正文不是稳定的 `Content` 字段：根据 `TemplateID`，文本替换值放在 `Fields`（字符串字典）和 `Numbers`（数字字典）里。`CategoryID` 是枚举：0 Everything、1 Letter、2 Attention、3 Comment、4 Experiment、5 Management。`Timestamp`、`TimestampInitial` 及读/处理标记是毫秒级 Unix 时间值。
 
-`Unread`、`Handled` 在模型中是 `long` 标记值，不是布尔值或未读条数；Unread=0为未读，非零为读取时间戳；读取消息时服务端会更新 `Unread` 标记，处理邀请会把 `Handled` 的待处理标记改成处理时间。业务判断应结合消息类别和客户端约定，不要把这些字段直接当计数。
+`Unread`、`Handled` 在模型中是 `long` 标记值，不是布尔值或未读条数；Unread=0为未读，非零为读取时间戳；读取消息时服务端会更新 `Unread` 标记，处理邀请会把 `Handled` 的待处理标记改成处理时间。业务判断应结合消息类别和客户端约定，不要把这些字段直接当计数。徽章授予管理记录使用 `Badge-Granted-Record`，`Fields.Badge` 是本地化徽章名，`Fields.Editor`/`Fields.EditorID` 表示授予者，`Users`/`UserNames` 表示目标用户；`system` 授予没有 `EditorID`。
 
 ## 8. 用户资料页与社区库
 

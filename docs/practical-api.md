@@ -317,7 +317,8 @@ CommunityClient.request和ChatGPT插件write_community会自动读取ReplyID对�
 | `{$Content}` | Fields.Content |
 | `{$TargetName}` | Fields.TargetName，可回退登录用户昵称 |
 | `{$Until}` | Fields.Until |
-| `{$Editor}` | Fields.Editor |
+| `{$Editor}` | Fields.Editor；普通授予可凭 Fields.EditorID 生成用户引用，system 为纯文本 |
+| `{$Badge}` | Fields.Badge；使用徽章定义按语言渲染的 Name |
 | `{$Gold}` | Numbers.Gold |
 
 这些是网页采用的模板规则，不保证涵盖所有服务端模板。分类名称不能代替模板语义，例如社交分类也可能包含作品订阅通知。
@@ -364,6 +365,9 @@ Relation 的已知值：0无互关、1自己关注对方、2对方关注自己�
 | `/Users/Ban` | `TargetID:string, Reason:string, Length:integer` | 封禁天数为非负整数；0为100年，编辑最多30天，管理员最多365天；封禁清除身份 |
 | `/Users/Unban` | `TargetID:string, Reason:string` | 解除封禁，不恢复原身份 |
 | `/Users/Appoint` | `TargetID:string, Type:string, Length:integer, Reason:string` | 角色任命；Type及任期必须符合服务端要求 |
+| `/Badge/Definitions`、`/Badge/Info`、`/Badge/Holders` | `{}` 或 `UserID` / `BadgeIdentifier` | 读取定义、当前或目标用户徽章、符合条件的持有者；详见 [徽章接口](badges.md) |
+| `/Badge/Grant`、`/Badge/Revoke` | `UserID:string, BadgeIdentifier:string` | 管理员授予/撤销；授予幂等，首次授予产生 `Badge-Granted-Record` 管理通知 |
+| `/Badge/Equip`、`/Badge/Unequip` | `Type:string, Identifier:string` / `Type:string` | 当前用户装备或清除 `Badge`、`AvatarFrame`、`AvatarBackground` 槽位 |
 
 管理员任命编辑时使用Type="Editor"，其余字段为目标ID、任期和理由。
 
