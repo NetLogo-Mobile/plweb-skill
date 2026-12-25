@@ -17,48 +17,11 @@ x-API-AuthCode: <AuthCode>
 x-API-Version: 2502
 ```
 
-登录专用调用使用 `Content-Type`；Token 登录另带已有的 Token、AuthCode。请求体 `Version` 与请求头 `x-API-Version` 是不同字段，不合并处理。
+认证与续期由随附的客户端管理；助手只选择已保存账号或匿名读取，不接触认证头的实际值。账号登录请让用户使用 [本地登录窗口](local-login.md)，不要手写账号密码请求。请求体 `Version` 与请求头 `x-API-Version` 是不同字段。
 
-### POST /Users/Authenticate
+### 匿名访问
 
-| 字段 | 类型 | 填写方式 |
-|---|---|---|
-| `Login` | string/null | 用户名或邮箱；匿名、Token 登录为 null |
-| `Password` | string/null | 账号密码；匿名、Token 登录为 null |
-| `Version` | integer | 网页协议值 `2411` |
-| `Device.Identifier` | string | 默认固定值 `0d1a760b44023875d2123f2cfcb56dad`；也可使用已有浏览器的 visitorId |
-| `Device.Language` | string | 如 `Chinese`，值见 practical-values.md |
-| `Device` 其他属性 | 按属性类型 | Token 登录可补网页设备信息，不伪造账号身份 |
-
-默认硬编码并复用以下设备标识，无需浏览器环境：
-
-```javascript
-const DEVICE_IDENTIFIER = "0d1a760b44023875d2123f2cfcb56dad";
-const body = {
-  Login: login,
-  Password: password,
-  Version: 2411,
-  Device: { Identifier: DEVICE_IDENTIFIER, Language: "Chinese" }
-};
-```
-
-固定标识由网页方式生成，可作为这个 Skill 的稳定设备标识持续使用。普通 HTTP 客户端可直接使用它，不需要安装指纹库或启动浏览器。不要为每个请求、登录或任务生成新标识，以免在服务端积累无用设备记录。
-
-可选浏览器方式：需要沿用已有网页设备时，在该浏览器环境中使用 FingerprintJS（网页版本线索为 `5.0.1`），以取得的 visitorId 覆盖默认标识：
-
-```javascript
-const fp = await FingerprintJS.load();
-const { visitorId } = await fp.get();
-body.Device.Identifier = visitorId;
-```
-
-选择浏览器方式后复用同一指纹；不要在固定标识和浏览器指纹之间无故切换。设备标识不是登录凭据，不提供额外权限。
-
-Token 登录：`Login=null, Password=null`，请求头携带已有凭据。匿名登录：同样的空登录字段，但不带账号凭据；适合取得公开首页和标签配置，不要为了读取每一页反复创建匿名会话。
-
-成功响应顶层提供 `Token`、`AuthCode`，账号和配置在 `Data`。按响应更新会话凭据；响应头若续发 `x-API-Token`、`x-API-AuthCode`，也应更新。匿名 `Token` 可以为 null，不能把匿名 AuthCode 当作账号权限。不要向无关主机转发这些认证头。
-
-`Data.ContentTags` 是标签配置；`Data.Library` 是首页分区数据；`Data.User`、`Data.Statistic` 是账号与统计信息，字段可为空。账号登录和匿名登录返回的扩展数据可以不同。
+使用 `community_cli.py --anonymous` 复用游客会话，可读取公开首页与标签配置；不要为每页反复认证。`Data.ContentTags` 是标签配置，`Data.Library` 是首页分区，`Data.User`、`Data.Statistic` 是账号与统计信息。各字段可为空。
 
 ### 响应处理
 

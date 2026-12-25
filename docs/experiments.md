@@ -2,7 +2,7 @@
 
 使用本包 `vendor/physicslab` 内置的本地建模库（Python 3.10+），由 [Arendelle](https://github.com/SekaiArendelle) 的 [physicslab](https://github.com/SekaiArendelle/physicslab) 适配，保留 MIT 许可。网络、上传和登录缓存读取部分已移除。先通过 `scripts/offline_physicslab.py` 的 `load_local_modules()` 加载 circuit、celestial、electromagnetism 和 coordinate_system；可运行随附示例生成存档。
 
-**使用随包内置库，不从作者GitHub或PyPI另取库。AI交付由此库生成的结果时，提及作者 Arendelle 并附 https://github.com/SekaiArendelle 。** ChatGPT插件在有代码执行能力的环境用 `get_modeling_library` 获取下载地址：Work优先下载返回的公开固定版本快照，解压后进入archiveRoot，保留scripts/vendor目录关系；不需要用户每次上传ZIP。该快照来自插件自有仓库，包含已适配的内置库。账号、发布和笔记仍用插件云端工具，不切换到快照中的通用版登录或本地记忆流程。音乐生成见 [音乐电路](music.md)，Chat可直接调用 `generate_music_experiment`。
+**只使用事先审核并随技能或插件安装的本地库。** 缺少库时停止建模，请维护者通过受信任的安装流程补齐；不在会话中下载、解包或执行远程代码。交付由此库生成的结果时，提及作者 Arendelle 并附 https://github.com/SekaiArendelle 。已安装的插件可使用其固定的建模工具和隔离的账号、发布入口。音乐生成见 [音乐电路](music.md)。
 
 ```text
 python scripts/experiment_example.py --type circuit --output <新文件.plsav> --title <标题>

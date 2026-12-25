@@ -35,6 +35,6 @@ python scripts/experiment_view.py <实验JSON路径> --collection Wires --offset
 
 先用全量数据在代码中统计和筛选，再读取相关元件及其关联导线。仅看前20个元件不能断言整个实验没有某种结构；未知/未解析的集合不能当作空集合。生成图或解释电路时，明确哪些关系已从全量导线索引核实，哪些仍是抽样观察。
 
-本仓库已随附scripts/experiment_view.py和scripts/community_reads.py；get_helper_script是ChatGPT插件的脚本分发入口，不要求用户调用不存在的工具。
+仅使用安装包随附的 `scripts/experiment_view.py` 和 `scripts/community_reads.py`。如果脚本缺失，请维护者重新安装受信任的完整包，不在任务中下载或执行代码。
 
 本仓库Python实现仍需在内存解析完整响应，默认本地文件处理上限256MB，并非任意大小的流式解析。在线8MB预处理和私人链接属于插件实现，不适用于只安装技能文件的本地环境。
